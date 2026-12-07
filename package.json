@@ -45,6 +45,7 @@
     "appId": "com.ylakder.goodnotes",
     "productName": "Goodnotes",
     "asar": true,
+    "forceCodeSigning": true,
     "directories": { "output": "release" },
     "files": ["dist/**/*", "electron/**/*", "package.json", "node_modules/**/*"],
     "win": {
