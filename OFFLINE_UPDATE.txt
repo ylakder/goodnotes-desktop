@@ -1,0 +1,17 @@
+GOODNOTES 1.0.0 — FINAL OFFLINE SOURCE UPDATE
+
+1. Close Goodnotes completely.
+2. Back up the entire project folder and the Goodnotes user-data folder before replacing files.
+3. Extract this archive into your existing Goodnotes project folder and allow files to be replaced. Keep your existing node_modules folder; it will be refreshed by npm install.
+4. Remove obsolete cloud-login files if they remain: src/auth, supabase, .env.local, and .env.example. They are not used by this offline edition.
+5. Open a terminal in the project folder and run: npm install
+6. Start the development app with: npm run dev:electron
+7. Keep the app open until “Preparing your offline library…” finishes.
+
+IMPORTANT
+- Do not clear browser/app site data or delete the IndexedDB database.
+- The app imports old localStorage records only once. Existing IndexedDB records take precedence to avoid overwriting newer local data with an old snapshot.
+- Development and packaged builds both use http://127.0.0.1:5173 so they share the same IndexedDB origin. The packaged build uses a local-only server on that address.
+- Trash restore preserves the original notebook ID and its pages, drawings, PDF bytes, cover image, and reading position.
+- Keep the backup until you have opened several existing notebooks and PDFs, edited a page, restarted the app, and restored an item from Trash.
+- This is the audited source tree, not a signed Windows installer. See RELEASE_AUDIT.md for remaining release checks.
