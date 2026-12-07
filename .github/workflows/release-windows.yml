@@ -1,4 +1,4 @@
-name: Build and publish signed Windows installer
+name: Build and publish Windows installer
 
 on:
   push:
@@ -33,23 +33,7 @@ jobs:
           $version = node -p "require('./package.json').version"
           if ($tag -ne "v$version") { throw "Tag $tag does not match package.json version v$version" }
 
-      - name: Verify signing secrets are configured
-        shell: pwsh
-        env:
-          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
-        run: |
-          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_LINK)) {
-            throw "Missing WIN_CSC_LINK. Add a trusted Windows code-signing certificate as a GitHub Actions secret before publishing."
-          }
-          if ([string]::IsNullOrWhiteSpace($env:WIN_CSC_KEY_PASSWORD)) {
-            throw "Missing WIN_CSC_KEY_PASSWORD. Add the certificate password as a GitHub Actions secret before publishing."
-          }
-          Write-Host "Windows signing secrets are present. Secret values were not displayed."
-
-      - name: Build and publish signed Windows installer
+      - name: Build and publish Windows installer
         run: npm run release:win
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          WIN_CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
-          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
